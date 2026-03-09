@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sylvan — Premium forest retreats where ancient trees, misty mornings, and total silence restore what modern life takes away. Book your escape today." />
+  <meta name="keywords" content="forest retreat, glamping, eco resort, nature cabin, wilderness escape, sustainable travel" />
+  <meta name="author" content="Sylvan Retreats" />
+  <meta property="og:title" content="Sylvan — Escape Into the Forest." />
+  <meta property="og:description" content="Where ancient trees and morning mist meet luxury. Premium forest retreats for those who seek the wildness in themselves." />
+  <meta property="og:image" content="assets/images/hero.png" />
+  <title>Sylvan — Escape Into the Forest.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%232D5016'/><text x='50%25' y='55%25' font-size='18' text-anchor='middle' dominant-baseline='central'>🌲</text></svg>" />
+</head>
+<body>
+
+  <!-- Falling leaves canvas (JS-drawn) -->
+  <canvas id="leaves-canvas" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#" class="nav__logo" aria-label="Sylvan home">
+        <span class="logo-leaf" aria-hidden="true">🌿</span>
+        <span class="nav__logo-text">Sylvan</span>
+      </a>
+
+      <ul class="nav__links" id="nav-links" role="list">
+        <li><a href="#overview" class="nav__link">Our Story</a></li>
+        <li><a href="#features" class="nav__link">Experiences</a></li>
+        <li><a href="#testimonials" class="nav__link">Guest Stories</a></li>
+        <li><a href="#pricing" class="nav__link">Retreats</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a href="#cta" class="btn btn--outline btn--sm">Sign In</a>
+        <a href="#cta" class="btn btn--primary btn--sm">Book a Retreat</a>
+        <button class="nav__hamburger" id="hamburger-btn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO — Full-screen cinematic -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <!-- Full-bleed background image -->
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/images/hero.png"
+             alt=""
+             class="hero__bg-img"
+             width="1440" height="900" />
+        <div class="hero__overlay"></div>
+        <!-- Animated mist layers -->
+        <div class="mist mist--1" aria-hidden="true"></div>
+        <div class="mist mist--2" aria-hidden="true"></div>
+        <div class="mist mist--3" aria-hidden="true"></div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-hint__line"></div>
+        <span class="scroll-hint__text">Scroll</span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <!-- Location badge -->
+          <div class="location-badge reveal">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Pacific Northwest · Pacific Coast · Appalachian Highlands</span>
+          </div>
+
+          <h1 class="hero__headline" id="hero-heading">
+            <span class="reveal">Escape Into</span>
+            <span class="reveal italic-line">the Forest.</span>
+          </h1>
+
+          <p class="hero__subheadline reveal">
+            Where towering ancients stand as quiet witnesses. Where morning mist and birdsong replace alarms. Sylvan brings you closer to the wild — without sacrificing a thread of comfort.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a href="#pricing" class="btn btn--primary btn--lg">Explore Retreats</a>
+            <a href="#overview" class="btn btn--ghost btn--lg">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 8v4l3 3"/></svg>
+              Our Philosophy
+            </a>
+          </div>
+
+          <!-- Micro trust signals -->
+          <div class="hero__trust reveal">
+            <div class="trust-item">
+              <span class="trust-num">12</span>
+              <span class="trust-lbl">forest locations</span>
+            </div>
+            <div class="trust-sep" aria-hidden="true">·</div>
+            <div class="trust-item">
+              <span class="trust-num">4.97</span>
+              <span class="trust-lbl">average rating</span>
+            </div>
+            <div class="trust-sep" aria-hidden="true">·</div>
+            <div class="trust-item">
+              <span class="trust-num">100%</span>
+              <span class="trust-lbl">carbon neutral</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Award strip at bottom -->
+      <div class="hero__awards" aria-label="Recognition and awards">
+        <div class="container hero__awards-inner">
+          <span class="award-item">🏆 Condé Nast Traveler Top 25</span>
+          <span class="award-sep" aria-hidden="true"></span>
+          <span class="award-item">🌿 Certified B-Corporation</span>
+          <span class="award-sep" aria-hidden="true"></span>
+          <span class="award-item">⭐ Forbes Travel Guide 2026</span>
+          <span class="award-sep" aria-hidden="true"></span>
+          <span class="award-item">🌱 1% for the Planet Member</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW — Our Story -->
+    <section class="overview section" id="overview" aria-labelledby="overview-heading">
+      <div class="container overview__inner">
+
+        <div class="overview__visual reveal reveal--left">
+          <div class="overview__img-wrap">
+            <img src="assets/images/overview.png"
+                 alt="A winding ancient forest path with dappled sunlight and a warm cabin in the distance at a Sylvan retreat"
+                 class="overview__img"
+                 width="540" height="500"
+                 loading="lazy" />
+            <!-- Decorative botanical frame elements -->
+            <div class="leaf-deco leaf-deco--tl" aria-hidden="true">🍃</div>
+            <div class="leaf-deco leaf-deco--br" aria-hidden="true">🍂</div>
+            <!-- Stat card -->
+            <div class="ovcard" aria-hidden="true">
+              <span class="ovcard__icon">🌲</span>
+              <div>
+                <p class="ovcard__title">Oldest tree on site</p>
+                <p class="ovcard__val">487 years old</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview__content reveal reveal--right">
+          <span class="section-label">Our Philosophy</span>
+          <h2 class="section-title" id="overview-heading">
+            The forest has always<br/>
+            <em>been calling.</em>
+          </h2>
+          <p class="section-body">
+            Sylvan was born from a simple conviction: that somewhere between our screens and schedules, we've lost our connection to the living world. We built our retreats not as escapes from reality — but as a return to it.
+          </p>
+          <p class="section-body" style="margin-top:1rem;">
+            Each location is chosen for its ecological richness, designed to leave minimal impact, and staffed by guides who know these forests the way others know city streets.
+          </p>
+
+          <!-- Feature pills -->
+          <div class="feature-pills">
+            <span class="pill">🏕️ Luxury Glamping</span>
+            <span class="pill">🧭 Expert Guided Hikes</span>
+            <span class="pill">🍳 Forest-to-Table Dining</span>
+            <span class="pill">🛁 Outdoor Soaking Tubs</span>
+            <span class="pill">🌙 Zero Light Pollution</span>
+            <span class="pill">🌿 Leave No Trace certified</span>
+          </div>
+
+          <a href="#pricing" class="btn btn--primary btn--md">View All Retreats</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES — Experiences -->
+    <section class="features section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Curated Experiences</span>
+          <h2 class="section-title centered" id="features-heading">
+            Every sense, awakened.
+          </h2>
+          <p class="section-body centered">Carefully designed experiences that let the forest do the healing.</p>
+        </div>
+
+        <div class="features__grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🌄</div>
+            </div>
+            <h3 class="feature-card__title">Dawn Forest Walks</h3>
+            <p class="feature-card__body">Your private naturalist guide leads you through the canopy at first light — the hour when deer still graze and mist clings to the ferns. No phones. No hurry.</p>
+            <div class="feature-card__meta">
+              <span>⏱ 2–4 hrs</span>
+              <span>👥 1–6 guests</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🍽️</div>
+            </div>
+            <h3 class="feature-card__title">Forest-to-Table Dining</h3>
+            <p class="feature-card__body">Our resident chef forages each morning to build a meal from what the forest offers. Wild mushrooms, foraged greens, cedar-smoked salmon — eaten under the open sky.</p>
+            <div class="feature-card__meta">
+              <span>🌿 100% local</span>
+              <span>⭐ Michelin-recognized</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🌙</div>
+            </div>
+            <h3 class="feature-card__title">Starlight Soaking</h3>
+            <p class="feature-card__body">Every tent suite comes with a cedar soaking tub filled with spring water and local botanicals — positioned to frame your personal view of the Milky Way.</p>
+            <div class="feature-card__meta">
+              <span>🌌 Dark sky certified</span>
+              <span>🛁 Private & secluded</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🧘</div>
+            </div>
+            <h3 class="feature-card__title">Forest Bathing</h3>
+            <p class="feature-card__body">Rooted in the Japanese practice of Shinrin-yoku, our certified guides lead you in a slow, sensory immersion through old-growth forest. Clinically proven to lower cortisol.</p>
+            <div class="feature-card__meta">
+              <span>⏱ 3 hrs</span>
+              <span>📿 All skill levels</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🔥</div>
+            </div>
+            <h3 class="feature-card__title">Fireside Storytelling</h3>
+            <p class="feature-card__body">Each evening, gather around the central fire for stories — indigenous lore, naturalist tales, and the quiet magic of sitting with strangers in the dark of the forest.</p>
+            <div class="feature-card__meta">
+              <span>🌒 Every evening</span>
+              <span>👥 All guests welcome</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__img-wrap">
+              <div class="feature-card__icon-bg" aria-hidden="true">🌿</div>
+            </div>
+            <h3 class="feature-card__title">Plant Medicine Workshops</h3>
+            <p class="feature-card__body">Learn to identify, harvest, and prepare medicinal plants from the surrounding forest with our resident herbalist. Leave with your own hand-blended tincture.</p>
+            <div class="feature-card__meta">
+              <span>⏱ Half-day</span>
+              <span>🧪 Take-home kit included</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAND -->
+    <section class="stats-band" aria-label="Sylvan by the numbers">
+      <div class="container stats-band__inner">
+        <div class="stat-item reveal">
+          <span class="stat-num" data-target="12">0</span>
+          <p class="stat-lbl">Forest locations</p>
+        </div>
+        <div class="stat-div" aria-hidden="true"></div>
+        <div class="stat-item reveal">
+          <span class="stat-num" data-target="487">0</span>
+          <p class="stat-lbl">Year of oldest tree</p>
+        </div>
+        <div class="stat-div" aria-hidden="true"></div>
+        <div class="stat-item reveal">
+          <span class="stat-num" data-target="4800">0</span>
+          <p class="stat-lbl">Guests restored</p>
+        </div>
+        <div class="stat-div" aria-hidden="true"></div>
+        <div class="stat-item reveal">
+          <span class="stat-num" data-target="100">0</span>
+          <span class="stat-sfx">%</span>
+          <p class="stat-lbl">Carbon neutral ops</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Guest Stories</span>
+          <h2 class="section-title centered" id="testimonials-heading">
+            What the forest<br/><em>gave them back.</em>
+          </h2>
+        </div>
+
+        <div class="testimonials__slider" id="testimonials-slider" role="region" aria-label="Guest testimonials">
+          <div class="testimonials__track" id="testimonials-track">
+
+            <article class="testimonial-card">
+              <div class="t-rating" aria-label="5 stars">★★★★★</div>
+              <blockquote class="t-quote">
+                "I arrived wound tight from six months of back-to-back deadlines. After three nights at Sylvan, I woke up and cried — not from sadness, but from relief I'd forgotten existed. The forest gave me back to myself."
+              </blockquote>
+              <footer class="t-author">
+                <div class="t-avatar t-avatar--1" aria-hidden="true"></div>
+                <div>
+                  <p class="t-name">Elena Vasquez</p>
+                  <p class="t-role">Creative Director · New York</p>
+                </div>
+                <span class="t-location">📍 Olympic Peninsula</span>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="t-rating" aria-label="5 stars">★★★★★</div>
+              <blockquote class="t-quote">
+                "The forest bathing session sounds like it shouldn't work — and then an hour in, you realize you can't remember what you were so anxious about. Pure magic. We've booked again already."
+              </blockquote>
+              <footer class="t-author">
+                <div class="t-avatar t-avatar--2" aria-hidden="true"></div>
+                <div>
+                  <p class="t-name">Tom & Adaeze Nwosu</p>
+                  <p class="t-role">Couple · London, UK</p>
+                </div>
+                <span class="t-location">📍 Redwood Coast</span>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="t-rating" aria-label="5 stars">★★★★★</div>
+              <blockquote class="t-quote">
+                "The chef foraged everything we ate that morning — chanterelles, wood sorrel, elderflower. It was the most extraordinary meal of my life and we ate it in absolute silence under the canopy. I still think about it."
+              </blockquote>
+              <footer class="t-author">
+                <div class="t-avatar t-avatar--3" aria-hidden="true"></div>
+                <div>
+                  <p class="t-name">Hiroshi Tanaka</p>
+                  <p class="t-role">Food Writer · Tokyo</p>
+                </div>
+                <span class="t-location">📍 Cascade Mountains</span>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="t-rating" aria-label="5 stars">★★★★★</div>
+              <blockquote class="t-quote">
+                "I brought my teenage daughter, who was glued to her phone. By day two, she'd put it in the tent and spent four hours building a fort from fallen branches. She's been asking when we're going back ever since."
+              </blockquote>
+              <footer class="t-author">
+                <div class="t-avatar t-avatar--4" aria-hidden="true"></div>
+                <div>
+                  <p class="t-name">Rebecca Osei-Mensah</p>
+                  <p class="t-role">Pediatrician · Toronto</p>
+                </div>
+                <span class="t-location">📍 Great Smoky Mountains</span>
+              </footer>
+            </article>
+
+          </div>
+
+          <div class="testimonials__controls">
+            <button class="slider-btn" id="slider-prev" aria-label="Previous story">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="slider-dots" id="slider-dots" role="tablist"></div>
+            <button class="slider-btn" id="slider-next" aria-label="Next story">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING — Retreat Packages -->
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Retreat Packages</span>
+          <h2 class="section-title centered" id="pricing-heading">
+            Choose your<br/><em>level of wild.</em>
+          </h2>
+          <p class="section-body centered">
+            All packages include accommodation, guided morning walk, and forest-to-table breakfast. Longer stays receive deeper forest access.
+          </p>
+        </div>
+
+        <div class="pricing__grid">
+
+          <!-- Wanderer -->
+          <article class="pricing-card reveal" aria-label="Wanderer package">
+            <div class="pricing-card__leaf" aria-hidden="true">🍃</div>
+            <p class="pricing-card__tier">The Wanderer</p>
+            <div class="pricing-card__price">
+              <span class="price-from">from</span>
+              <span class="price-amount" data-monthly="290" data-annual="230">$290</span>
+              <span class="price-period">/night</span>
+            </div>
+            <p class="pricing-card__desc">Your first step into the forest. Perfect for a weekend reset.</p>
+            <ul class="pricing-card__features">
+              <li>Canvas tent suite (1–2 guests)</li>
+              <li>Private outdoor soaking tub</li>
+              <li>Guided dawn walk</li>
+              <li>Forest-to-table breakfast daily</li>
+              <li>Evening fireside gathering</li>
+            </ul>
+            <a href="#cta" class="btn btn--outline btn--full">Book Wanderer</a>
+          </article>
+
+          <!-- Forager (featured) -->
+          <article class="pricing-card pricing-card--featured reveal" aria-label="Forager package, most popular">
+            <div class="pricing-card__badge">Most Beloved 🌿</div>
+            <div class="pricing-card__leaf" aria-hidden="true">🌲</div>
+            <p class="pricing-card__tier">The Forager</p>
+            <div class="pricing-card__price">
+              <span class="price-from">from</span>
+              <span class="price-amount" data-monthly="490" data-annual="390">$490</span>
+              <span class="price-period">/night</span>
+            </div>
+            <p class="pricing-card__desc">A 3-night journey. Deep immersion into the old-growth forest.</p>
+            <ul class="pricing-card__features">
+              <li>Elevated tent suite (1–4 guests)</li>
+              <li>All Wanderer inclusions</li>
+              <li>Forest bathing session</li>
+              <li>Full forest-to-table dinner</li>
+              <li>Plant medicine workshop</li>
+              <li>Stargazing astronomy guide</li>
+            </ul>
+            <a href="#cta" class="btn btn--primary btn--full">Book Forager</a>
+          </article>
+
+          <!-- Elder -->
+          <article class="pricing-card reveal" aria-label="Elder package">
+            <div class="pricing-card__leaf" aria-hidden="true">🌳</div>
+            <p class="pricing-card__tier">The Elder</p>
+            <div class="pricing-card__price">
+              <span class="price-from">from</span>
+              <span class="price-amount" data-monthly="890" data-annual="710">$890</span>
+              <span class="price-period">/night</span>
+            </div>
+            <p class="pricing-card__desc">A 5-night full ceremony. Reserved for those ready to go deep.</p>
+            <ul class="pricing-card__features">
+              <li>Private forest cabin (up to 6)</li>
+              <li>All Forager inclusions</li>
+              <li>Personal naturalist guide</li>
+              <li>Private chef for all meals</li>
+              <li>Customized forest program</li>
+              <li>Vehicle transfer included</li>
+              <li>1 tree planted per night</li>
+            </ul>
+            <a href="#cta" class="btn btn--outline btn--full">Book Elder Stay</a>
+          </article>
+
+        </div>
+
+        <p class="pricing-note reveal">All prices are per night, per accommodation. Minimum stays apply. Corporate and group rates available — <a href="#cta">contact us</a>.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section section" id="cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-card reveal">
+          <!-- Parallax forest background inside card -->
+          <div class="cta-card__forest" aria-hidden="true">
+            <div class="cta-tree cta-tree--1">🌲</div>
+            <div class="cta-tree cta-tree--2">🌳</div>
+            <div class="cta-tree cta-tree--3">🌲</div>
+            <div class="cta-tree cta-tree--4">🌳</div>
+            <div class="cta-tree cta-tree--5">🌲</div>
+            <div class="cta-fog" aria-hidden="true"></div>
+          </div>
+
+          <div class="cta-card__content">
+            <span class="section-label">Begin Your Journey</span>
+            <h2 class="cta-card__headline" id="cta-heading">
+              The forest<br/>
+              <em>is waiting.</em>
+            </h2>
+            <p class="cta-card__body">
+              Leave your email and a Sylvan host will reach out to help craft your perfect forest retreat. Availability is limited — our locations host fewer than 12 guests at a time.
+            </p>
+
+            <form class="cta-form" id="cta-form" novalidate>
+              <div class="cta-form__group">
+                <label for="cta-email" class="visually-hidden">Your email address</label>
+                <input
+                  type="email"
+                  id="cta-email"
+                  name="email"
+                  class="cta-form__input"
+                  placeholder="your@email.com"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  aria-describedby="cta-form-msg"
+                />
+                <button type="submit" class="btn btn--primary" id="cta-submit-btn">
+                  <span>Begin My Retreat</span>
+                  <span aria-hidden="true">🌿</span>
+                </button>
+              </div>
+              <p id="cta-form-msg" class="cta-form__msg" role="alert" aria-live="polite"></p>
+            </form>
+
+            <p class="cta-footnote">
+              No commitment required · Personal response within 24 hours · Privacy guaranteed
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container site-footer__inner">
+
+      <div class="footer-brand">
+        <a href="#" class="nav__logo footer-logo" aria-label="Sylvan home">
+          <span class="logo-leaf" aria-hidden="true">🌿</span>
+          <span class="nav__logo-text">Sylvan</span>
+        </a>
+        <p class="footer-brand__tagline">Premium forest retreats.<br/>For those seeking the wild in themselves.</p>
+        <div class="footer-social" aria-label="Social media">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon fill="white" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Retreat</h3>
+          <ul>
+            <li><a href="#features" class="footer-link">Experiences</a></li>
+            <li><a href="#pricing" class="footer-link">Packages</a></li>
+            <li><a href="#" class="footer-link">Locations</a></li>
+            <li><a href="#" class="footer-link">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Explore</h3>
+          <ul>
+            <li><a href="#" class="footer-link">Journal</a></li>
+            <li><a href="#" class="footer-link">Species Guide</a></li>
+            <li><a href="#" class="footer-link">Foraging Maps</a></li>
+            <li><a href="#" class="footer-link">Forest School</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Company</h3>
+          <ul>
+            <li><a href="#overview" class="footer-link">Our Story</a></li>
+            <li><a href="#" class="footer-link">Conservation</a></li>
+            <li><a href="#" class="footer-link">Sustainability</a></li>
+            <li><a href="#" class="footer-link">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav__col">
+          <h3 class="footer-nav__heading">Help</h3>
+          <ul>
+            <li><a href="#cta" class="footer-link">Contact</a></li>
+            <li><a href="#" class="footer-link">FAQ</a></li>
+            <li><a href="#" class="footer-link">Privacy</a></li>
+            <li><a href="#" class="footer-link">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__inner">
+        <p class="footer-copyright">© 2026 Sylvan Retreats, PBC. All rights reserved.</p>
+        <p class="footer-tagline">🌱 1% of every booking funds old-growth forest conservation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
